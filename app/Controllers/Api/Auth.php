@@ -1,20 +1,20 @@
-<?php
+<?php 
 
 namespace App\Controllers\Api;
 
 use App\Controllers\BaseController;
 use App\Models\UserModel;
 
-class Auth extends BaseController
+class Auth extends BaseController 
 {
-    public function login()
+    public function login() 
     {
         $json = $this->request->getJSON(true);
 
         if (!$json) {
             return $this->response->setStatusCode(400)->setJSON([
                 'status' => false,
-                'msg' => 'Invalid JSON body'
+                'msg'    => 'Invalid JSON body'
             ]);
         }
 
@@ -24,7 +24,7 @@ class Auth extends BaseController
         if (!$username || !$password) {
             return $this->response->setStatusCode(400)->setJSON([
                 'status' => false,
-                'msg' => 'Field username dan password wajib diisi'
+                'msg'    => 'Field username dan password wajib diisi'
             ]);
         }
 
@@ -34,22 +34,19 @@ class Auth extends BaseController
         if (!$user || $user['pass'] !== $password) {
             return $this->response->setJSON([
                 'status' => false,
-                'msg' => 'Username atau password salah'
+                'msg'    => 'Username atau password salah'
             ]);
         }
 
         // SIMPAN role + id di response
         return $this->response->setJSON([
-            'status' => true,
-            'msg' => 'Login berhasil',
-            'redirect' => $user['role'] === 'admin'
-                ? 'dashboard-admin.html'
-                : 'dashboard-member.html',
-
-            'user' => [
-                'id_user' => $user['id_user'],
+            'status'   => true,
+            'msg'      => 'Login berhasil',
+            'redirect' => $user['role'] === 'admin' ? 'dashboard-admin.html' : 'dashboard-member.html',
+            'user'     => [
+                'id_user'  => $user['id_user'],
                 'username' => $user['username'],
-                'role' => $user['role']
+                'role'     => $user['role']
             ]
         ]);
     }

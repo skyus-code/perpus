@@ -21,6 +21,8 @@ $routes->group('api', ['filter' => 'cors', 'namespace' => 'App\Controllers\Api']
 
     $routes->get('users', 'User::index');
     $routes->post('pinjam', 'Peminjaman::create');
+    $routes->get('peminjaman', 'Peminjaman::index');
+
 
 
 });

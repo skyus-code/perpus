@@ -53,4 +53,24 @@ class Peminjaman extends BaseController
             "message" => "Peminjaman berhasil dicatat"
         ], 200);
     }
+
+    public function index()
+    {
+        $db = \Config\Database::connect();
+        
+        $builder = $db->table('peminjaman');
+        $builder->select('peminjaman.*, user.username, buku.judul');
+        $builder->join('user', 'user.id_user = peminjaman.id_user');
+        $builder->join('buku', 'buku.id_buku = peminjaman.id_buku');
+        
+        $data = $builder->get()->getResult();
+        
+        return $this->respond([
+            'status' => true,
+            'data' => $data
+        ]);
+    }
+
+    
 }
+
